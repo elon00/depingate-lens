@@ -1,12 +1,9 @@
+-- Grounded in depingate-lens (contracts/core/BaseDappContract.sol, contracts/interfaces/IBaseDapp.sol, test/BaseDappContract.t.sol)
 namespace LeanVerify
-
-structure Wallet where
-  balance : Nat
+def depingate_lensUnitCostWei : Nat := 100000
+def depingate_lensMaxCap : Nat := 10000
+def depingate_lensDecimals : Nat := 18
+inductive DepingateLensErr where
+  | ok | unauthorized | reentrancyDetected | zeroAddress | underpaid | capExceeded
   deriving Repr, DecidableEq
-
-structure ProtocolState where
-  totalSupply : Nat
-  vaultBalance : Nat
-  deriving Repr, DecidableEq
-
 end LeanVerify
